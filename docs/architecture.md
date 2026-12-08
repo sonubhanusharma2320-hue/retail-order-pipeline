@@ -46,3 +46,40 @@ Messages are published as persistent messages. Workers use manual acknowledgemen
 ## Localization
 
 The API accepts language values en, hi and gu. The selected language is carried in the event payload and used by workers.
+
+
+## Design Trade-offs
+
+### 1. Event-driven architecture vs synchronous processing
+- Chosen: Event-driven processing with RabbitMQ.
+- Benefit: Order, Payment and Fulfillment workers operate independently and can scale separately.
+- Trade-off: Adds message-broker infrastructure and eventual consistency compared with a simpler synchronous design.
+
+### 2. RabbitMQ topic exchange vs direct communication
+- Chosen: Durable topic exchange with routing keys.
+- Benefit: Events can be routed to multiple independent consumers without tightly coupling services.
+- Trade-off: Queue bindings and routing configuration require additional maintenance.
+
+### 3. Manual acknowledgements vs automatic acknowledgements
+- Chosen: Manual acknowledgements with prefetch count 1.
+- Benefit: Messages remain eligible for redelivery if a worker disconnects before acknowledgement.
+- Trade-off: Processing throughput may be lower, and duplicate processing must be considered.
+
+### 4. Retry queues and DLQ vs unlimited retries
+- Chosen: Delayed retries with a maximum of 3 retries, followed by a Dead Letter Queue.
+- Benefit: Temporary failures can recover while repeatedly failing messages are isolated.
+- Trade-off: Failed messages need monitoring and may require manual investigation or replay.
+
+### 5. JSON localization files vs hard-coded strings
+- Chosen: Separate English, Hindi and Gujarati JSON translation files.
+- Benefit: New languages and message changes can be managed without scattering strings across workers.
+- Trade-off: Translation keys must remain consistent across language files.
+
+### 6. Persistent RabbitMQ connections vs opening a connection per event
+- Chosen: Reuse connections and channels per worker thread.
+- Benefit: Reduces repeated connection setup overhead.
+- Trade-off: Connection lifecycle and error recovery require additional handling.
+
+## Limitations and Reliability Considerations
+
+The current implementation demonstrates message redelivery, retries and dead-letter handling. Retry republishing and acknowledgement are not implemented as one atomic transaction, so duplicate delivery is possible. Production deployments should use idempotent consumers and publisher confirms for stronger delivery guarantees.
