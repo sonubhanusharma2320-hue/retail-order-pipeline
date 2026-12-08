@@ -27,14 +27,14 @@ An event-driven retail order processing system built using Python, FastAPI and R
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/sonubhanusharma2320-hue/retail-order-pipeline.git
 cd retail-order-pipeline
 ```
 
 ### 2. Create and activate virtual environment
 ```bash
 python -m venv venv
-venv\\Scripts\\activate
+venv\Scripts\activate
 ```
 
 ### 3. Install dependencies
@@ -42,17 +42,23 @@ venv\\Scripts\\activate
 pip install -r requirements.txt
 ```
 
-### 4. Start RabbitMQ
+### 4. Configure environment variables
+```cmd
+copy .env.example .env
+```
+Edit `.env` and set your local RabbitMQ credentials. Never commit `.env`.
+
+### 5. Start RabbitMQ
 ```bash
 docker compose up -d
 ```
 
-### 5. Start the API
+### 6. Start the API
 ```bash
 uvicorn app.main:app --reload
 ```
 
-### 6. Start the workers in separate terminals
+### 7. Start the workers in separate terminals
 ```bash
 python -m app.workers.order_worker
 python -m app.workers.payment_worker
