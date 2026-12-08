@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Retail Order Event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "order_id",
+    "event_type",
+    "schema_version",
+    "occurred_at",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "order.created",
+        "order.paid",
+        "order.fulfilled"
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "default": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific order data, including customer_id, total_amount, payment_status, fulfillment_status and language where applicable"
+    }
+  }
+}

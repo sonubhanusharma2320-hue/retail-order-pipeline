@@ -1,0 +1,8 @@
+{
+  "order_created": "Order created successfully",
+  "payment_processing": "Processing payment...",
+  "payment_successful": "Payment successful!",
+  "order_fulfilling": "Preparing order for fulfillment...",
+  "order_fulfilled": "Order fulfilled successfully!",
+  "order_failed": "Order processing failed"
+}

@@ -1,0 +1,8 @@
+{
+  "order_created": "ऑर्डर सफलतापूर्वक बनाया गया",
+  "payment_processing": "भुगतान की प्रक्रिया जारी है...",
+  "payment_successful": "भुगतान सफल रहा!",
+  "order_fulfilling": "ऑर्डर तैयार किया जा रहा है...",
+  "order_fulfilled": "ऑर्डर सफलतापूर्वक पूरा हुआ!",
+  "order_failed": "ऑर्डर प्रोसेस नहीं हो सका"
+}
